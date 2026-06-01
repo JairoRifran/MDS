@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Plan - {{ solution.nombre }}{% endblock %}
+{% block content %}
+<section class="section-head">
+  <div>
+    <p class="eyebrow">Plan de trabajo</p>
+    <h1>{{ solution.nombre }}</h1>
+    <p>{{ reading }}</p>
+  </div>
+  <a class="button" href="{{ url_for('reporte', solution_id=solution.id) }}">Ver reporte</a>
+</section>
+
+<div class="chapter-progress">
+  {% for item in chapter_progress %}
+    <div>
+      <span>{{ item.capitulo }}</span>
+      <strong>{{ item.avance }}%</strong>
+      <div class="progress"><i style="width: {{ item.avance }}%"></i></div>
+    </div>
+  {% endfor %}
+</div>
+
+{% for etapa, items in grouped.items() %}
+  <section class="stage-section">
+    <h2>{{ etapa }}</h2>
+    <div class="task-list">
+      {% for item in items %}
+        <article class="task-card">
+          <div class="task-head">
+            <div>
+              <span class="area-tag">{{ item.capitulo }}</span>
+              <h3>{{ item.titulo }}</h3>
+            </div>
+            <span class="state state-{{ item.estado|lower|replace(' ', '-') }}">{{ item.estado }}</span>
+          </div>
+          <dl>
+            <dt>Por que aplica</dt><dd>{{ item.por_que_aplica }}</dd>
+            <dt>Que tenes que hacer</dt><dd>{{ item.que_hacer }}</dd>
+            <dt>Evidencia sugerida</dt><dd>{{ item.evidencia_esperada }}</dd>
+            <dt>Responsable sugerido</dt><dd>{{ item.responsable_sugerido }}</dd>
+          </dl>
+          <form method="post" class="evidence-form">
+            <input type="hidden" name="assessment_id" value="{{ item.id }}">
+            <label>Estado
+              <select name="estado">
+                {% for estado in ["Pendiente", "Parcial", "Cumple", "No cumple", "No aplica"] %}
+                  <option {% if item.estado == estado %}selected{% endif %}>{{ estado }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label>Evidencia o enlace<input name="evidencia" value="{{ item.evidencia or '' }}" placeholder="URL, documento o referencia"></label>
+            <label>Responsable<input name="responsable" value="{{ item.responsable or '' }}" placeholder="{{ item.responsable_sugerido }}"></label>
+            <label>Fecha compromiso<input type="date" name="fecha_compromiso" value="{{ item.fecha_compromiso or '' }}"></label>
+            <label class="wide">Observacion<textarea name="observacion" rows="2">{{ item.observacion or '' }}</textarea></label>
+            <button class="button button-primary" type="submit">Guardar</button>
+          </form>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endfor %}
+{% endblock %}
+

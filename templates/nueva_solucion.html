@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Nueva solucion - Asistente{% endblock %}
+{% block content %}
+<section class="wizard-shell">
+  <div class="wizard-copy">
+    <p class="eyebrow">Contanos sobre tu solucion</p>
+    <h1>Un diagnostico guiado, sin jerga innecesaria.</h1>
+    <p>Responde lo que sepas. Cuando algo no este claro, elegi "No se" y la guia te ayuda a revisar el tema despues.</p>
+  </div>
+
+  <form class="wizard-form" method="post" data-wizard>
+    <div class="wizard-step is-active">
+      <h2>Datos generales</h2>
+      <label>Nombre de la solucion<input name="nombre" required placeholder="Ej. Portal de tramites"></label>
+      <label>Descripcion breve<textarea name="descripcion" rows="3" placeholder="Que hace y para quien"></textarea></label>
+      <label>Area<input name="area" placeholder="Area responsable"></label>
+      <div class="two-cols">
+        <label>Responsable de producto<input name="responsable_producto"></label>
+        <label>Responsable tecnico<input name="responsable_tecnico"></label>
+      </div>
+    </div>
+
+    <div class="wizard-step">
+      <h2>Momento de la solucion</h2>
+      <label>Etapa
+        <select name="etapa" required>
+          <option>Idea</option>
+          <option>Diseno</option>
+          <option>Desarrollo</option>
+          <option>Pruebas</option>
+          <option>Produccion</option>
+        </select>
+      </label>
+      <label>Criticidad
+        <select name="criticidad">
+          <option>Baja</option>
+          <option selected>Media</option>
+          <option>Alta</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="wizard-step">
+      <h2>Datos y alcance funcional</h2>
+      {% set questions = [
+        ("usa_datos_personales", "Maneja datos personales?", "Un dato personal permite identificar directa o indirectamente a una persona."),
+        ("usa_datos_sensibles", "Maneja datos sensibles?", "Incluye salud, origen, biometria u otros datos que requieren especial cuidado."),
+        ("publica_datos_abiertos", "Publicara datos abiertos?", "Datos que se comparten para reutilizacion publica con formatos y metadatos adecuados."),
+        ("usa_analitica", "Usa analitica avanzada, IA o algoritmos?", "Incluye modelos, reglas automatizadas, tableros predictivos o procesamiento avanzado.")
+      ] %}
+      {% for name, label, help in questions %}
+        <fieldset class="choice-group">
+          <legend>{{ label }}</legend>
+          <p>{{ help }}</p>
+          <label><input type="radio" name="{{ name }}" value="si"> Si</label>
+          <label><input type="radio" name="{{ name }}" value="no" checked> No</label>
+          <label><input type="radio" name="{{ name }}" value="nose"> No se</label>
+        </fieldset>
+      {% endfor %}
+    </div>
+
+    <div class="wizard-step">
+      <h2>Integracion, operacion y proveedores</h2>
+      {% set tech_questions = [
+        ("intercambia_organismos", "Intercambia informacion con otros organismos?"),
+        ("expone_api", "Expone APIs o servicios?"),
+        ("usa_nube_presidencia", "Usa nube de Presidencia?"),
+        ("tiene_proveedor", "Tiene proveedor externo?"),
+        ("requiere_alta_disponibilidad", "Requiere alta disponibilidad?")
+      ] %}
+      {% for name, label in tech_questions %}
+        <fieldset class="choice-group compact">
+          <legend>{{ label }}</legend>
+          <label><input type="radio" name="{{ name }}" value="si"> Si</label>
+          <label><input type="radio" name="{{ name }}" value="no" checked> No</label>
+          <label><input type="radio" name="{{ name }}" value="nose"> No se</label>
+        </fieldset>
+      {% endfor %}
+    </div>
+
+    <div class="wizard-actions">
+      <button class="button" type="button" data-prev>Anterior</button>
+      <button class="button button-primary" type="button" data-next>Siguiente</button>
+      <button class="button button-primary is-hidden" type="submit" data-submit>Crear diagnostico</button>
+    </div>
+  </form>
+</section>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% endblock %}
+

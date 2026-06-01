@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Reporte - {{ solution.nombre }}{% endblock %}
+{% block content %}
+<section class="report-head">
+  <div>
+    <p class="eyebrow">Reporte ejecutivo</p>
+    <h1>{{ solution.nombre }}</h1>
+    <p>{{ reading }}</p>
+    <p class="muted">Generado el {{ generated_at }}</p>
+  </div>
+  <a class="button button-primary" href="{{ url_for('reporte_csv', solution_id=solution.id) }}">Exportar CSV</a>
+</section>
+
+<section class="report-summary">
+  <div><span>Etapa</span><strong>{{ solution.etapa }}</strong></div>
+  <div><span>Criticidad</span><strong>{{ solution.criticidad }}</strong></div>
+  <div><span>Responsable producto</span><strong>{{ solution.responsable_producto or "Sin definir" }}</strong></div>
+  <div><span>Responsable tecnico</span><strong>{{ solution.responsable_tecnico or "Sin definir" }}</strong></div>
+</section>
+
+<section class="stage-section">
+  <h2>Estado por capitulo</h2>
+  <div class="chapter-progress">
+    {% for item in chapter_progress %}
+      <div>
+        <span>{{ item.capitulo }}</span>
+        <strong>{{ item.avance }}%</strong>
+        <div class="progress"><i style="width: {{ item.avance }}%"></i></div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stage-section">
+  <h2>Proximos pasos</h2>
+  <div class="task-stack">
+    {% for item in recommendations %}
+      <article class="task-mini">
+        <span>{{ item.prioridad }} · {{ item.capitulo }}</span>
+        <h3>{{ item.titulo }}</h3>
+        <p>{{ item.que_hacer }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="stage-section">
+  <h2>Evidencias y pendientes</h2>
+  <div class="report-table">
+    <div class="report-row report-row-head">
+      <span>Codigo</span><span>Tarea</span><span>Estado</span><span>Evidencia</span>
+    </div>
+    {% for item in assessments %}
+      <div class="report-row">
+        <span>{{ item.codigo }}</span>
+        <span>{{ item.titulo }}</span>
+        <span>{{ item.estado }}</span>
+        <span>{{ item.evidencia or "Sin evidencia cargada" }}</span>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+

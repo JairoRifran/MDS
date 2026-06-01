@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - Asistente{% endblock %}
+{% block content %}
+<section class="intro-band">
+  <div>
+    <p class="eyebrow">Guia practica para soluciones digitales</p>
+    <h1>Segui avances sin convertir los modelos en una planilla pesada.</h1>
+    <p class="lead">El asistente pregunta, interpreta, guia, registra evidencias y prepara reportes simples para coordinar con referentes.</p>
+  </div>
+  <a class="button button-primary button-large" href="{{ url_for('nueva_solucion') }}">Crear diagnostico</a>
+</section>
+
+<section class="section-head">
+  <div>
+    <h2>Soluciones cargadas</h2>
+    <p>Estado general, etapa y proximo paso recomendado.</p>
+  </div>
+</section>
+
+<div class="solution-list">
+  {% for solution in solutions %}
+    <article class="solution-row">
+      <div class="solution-main">
+        <h3>{{ solution.nombre }}</h3>
+        <p>{{ solution.descripcion or "Sin descripcion" }}</p>
+      </div>
+      <div class="meta-pill">{{ solution.etapa }}</div>
+      <div class="progress-cell">
+        <span>{{ solution.avance }}%</span>
+        <div class="progress"><i style="width: {{ solution.avance }}%"></i></div>
+      </div>
+      <div class="next-step">{{ solution.proximo_paso }}</div>
+      <div class="row-actions">
+        <a href="{{ url_for('diagnostico', solution_id=solution.id) }}">Diagnostico</a>
+        <a href="{{ url_for('plan', solution_id=solution.id) }}">Plan</a>
+        <a href="{{ url_for('reporte', solution_id=solution.id) }}">Reporte</a>
+      </div>
+    </article>
+  {% else %}
+    <div class="empty-state">
+      <h3>Todavia no hay soluciones</h3>
+      <p>Crea la primera y el asistente va a preparar el diagnostico inicial.</p>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
+

@@ -1,0 +1,24 @@
+# Entorno local
+.env
+.env.*
+node_modules/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Datos locales y respaldos
+database/*.json
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+database/*.backup-*.json
+exports/
+*.log
+
+# Sistema/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

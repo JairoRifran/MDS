@@ -1,0 +1,14 @@
+{
+  "name": "mds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Asistente del Modelo de Soluciones",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
+

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Diagnostico - {{ solution.nombre }}{% endblock %}
+{% block content %}
+<section class="section-head">
+  <div>
+    <p class="eyebrow">Resultado inicial</p>
+    <h1>{{ solution.nombre }}</h1>
+    <p>Segun las caracteristicas indicadas, estos son los temas que conviene revisar.</p>
+  </div>
+  <a class="button button-primary" href="{{ url_for('plan', solution_id=solution.id) }}">Ver plan de trabajo</a>
+</section>
+
+<div class="chapter-grid">
+  {% for chapter in chapters %}
+    <article class="chapter-card">
+      <span class="status-dot red"></span>
+      <h3>{{ chapter.capitulo }}</h3>
+      <p>{{ chapter.motivos[0] }}</p>
+      <strong>{{ chapter.cantidad }} tareas sugeridas</strong>
+    </article>
+  {% endfor %}
+</div>
+
+<section class="next-panel">
+  <h2>Empeza por estos pasos</h2>
+  <div class="task-stack">
+    {% for item in recommendations %}
+      <article class="task-mini">
+        <span>{{ item.capitulo }}</span>
+        <h3>{{ item.titulo }}</h3>
+        <p>{{ item.que_hacer }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
+
